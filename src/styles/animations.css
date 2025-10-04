@@ -24,63 +24,71 @@
   filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
 }
 
-/* 댄싱 애니메이션 */
-.cat-wrapper.dancing .cat-image {
-  animation:
-    dance-bounce 0.6s ease-in-out infinite,
-    dance-wiggle 0.8s ease-in-out infinite,
-    dance-rotate 2s linear infinite;
+/* 새로운 댄싱 애니메이션 */
+.cat-image.dancing #cat-head {
+  animation: head-bob 0.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
 }
 
-/* 바운스 애니메이션 - 상하 움직임 */
-@keyframes dance-bounce {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  25% {
-    transform: translateY(-20px) scale(1.05);
-  }
-  50% {
-    transform: translateY(-10px) scale(1.02);
-  }
-  75% {
-    transform: translateY(-15px) scale(1.03);
-  }
+.cat-image.dancing #arm-left {
+  animation: arm-wave-left 0.6s ease-in-out infinite;
+  transform-origin: 100% 50%;
 }
 
-/* 위글 애니메이션 - 좌우 흔들기 */
-@keyframes dance-wiggle {
-  0%, 100% {
-    transform: rotate(0deg) translateX(0);
-  }
-  25% {
-    transform: rotate(5deg) translateX(5px);
-  }
-  50% {
-    transform: rotate(0deg) translateX(0);
-  }
-  75% {
-    transform: rotate(-5deg) translateX(-5px);
-  }
+.cat-image.dancing #arm-right {
+  animation: arm-wave-right 0.6s ease-in-out infinite;
+  transform-origin: 0% 50%;
 }
 
-/* 회전 애니메이션 - 360도 회전 */
-@keyframes dance-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(90deg) scale(1.1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.2);
-  }
-  75% {
-    transform: rotate(270deg) scale(1.1);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
+.cat-image.dancing #leg-left {
+  animation: leg-kick-left 0.7s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+.cat-image.dancing #leg-right {
+  animation: leg-kick-right 0.7s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+.cat-image.dancing #cat-tail {
+  animation: tail-wag 1s ease-in-out infinite;
+  transform-origin: 100% 100%;
+}
+
+/* 머리 흔들기 */
+@keyframes head-bob {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* 팔 흔들기 (왼쪽) */
+@keyframes arm-wave-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-30deg); }
+}
+
+/* 팔 흔들기 (오른쪽) */
+@keyframes arm-wave-right {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(30deg); }
+}
+
+/* 다리 차기 (왼쪽) */
+@keyframes leg-kick-left {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.2) translateY(5px); }
+}
+
+/* 다리 차기 (오른쪽) */
+@keyframes leg-kick-right {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.2) translateY(5px); }
+}
+
+/* 꼬리 흔들기 */
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-20deg) translateX(5px); }
 }
 
 /* 컨트롤 버튼 스타일 */
